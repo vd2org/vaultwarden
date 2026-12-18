@@ -949,7 +949,7 @@ async fn twofactor_auth(
             device.delete_twofactor_remember();
 
             enforce_2fa_policy(user, &user.uuid, device.atype, &client_headers.ip.ip, conn).await?;
-            
+
             log_user_event(EventType::UserRecovered2fa, &user.uuid, device.atype, &client_headers.ip.ip, conn)
                 .await;
 
@@ -1063,7 +1063,7 @@ async fn json_err_twofactor(
             Some(TwoFactorType::YubiKey) if providers.contains(&(TwoFactorType::External2fa as i32)) => {
                 // Sending ext2fa request to notify external provider about login attempt
                 let Some(twofactor) =
-                    TwoFactor::find_by_user_and_type(&user.uuid, TwoFactorType::External2fa as i32, conn).await
+                    TwoFactor::find_by_user_and_type(&user.uuid, TwoFactorType::External2fa, conn).await
                 else {
                     err!("Bad 2fa data")
                 };
