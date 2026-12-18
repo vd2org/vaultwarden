@@ -1,0 +1,2 @@
+BASE_TAGS="1.37.5e" VW_VERSION="1.37.5e" SOURCE_VERSION="1.37.5e" CONTAINER_REGISTRIES="ghcr.io/vd2org/vaultwarden" docker/bake.sh debian-multi
+BASE_TAGS="1.37.5e" VW_VERSION="1.37.5e" SOURCE_VERSION="1.37.5e" CONTAINER_REGISTRIES="ghcr.io/vd2org/vaultwarden" docker/bake.sh alpine-multi
