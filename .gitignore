@@ -17,3 +17,5 @@ data
 
 # Web vault
 web-vault
+
+docker/uv.lock
